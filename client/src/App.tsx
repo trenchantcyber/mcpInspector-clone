@@ -63,6 +63,7 @@ import {
   ListTodo,
   MessageSquare,
   Settings,
+  ShieldCheck,
 } from "lucide-react";
 
 import { z } from "zod";
@@ -79,6 +80,7 @@ import Sidebar from "./components/Sidebar";
 import ToolsTab from "./components/ToolsTab";
 import TasksTab from "./components/TasksTab";
 import AppsTab from "./components/AppsTab";
+import SecurityTab from "./components/SecurityTab";
 import { InspectorConfig } from "./lib/configurationTypes";
 import {
   getMCPProxyAddress,
@@ -1437,6 +1439,10 @@ const App = () => {
                   <Settings className="w-4 h-4 mr-2" />
                   Metadata
                 </TabsTrigger>
+                <TabsTrigger value="security">
+                  <ShieldCheck className="w-4 h-4 mr-2" />
+                  Security
+                </TabsTrigger>
               </TabsList>
 
               <div className="w-full">
@@ -1672,6 +1678,17 @@ const App = () => {
                     <MetadataTab
                       metadata={metadata}
                       onMetadataChange={handleMetadataChange}
+                    />
+                    <SecurityTab
+                      transportType={transportType}
+                      sseUrl={sseUrl}
+                      command={command}
+                      args={args}
+                      tools={tools}
+                      requestHistory={requestHistory}
+                      authState={authState}
+                      isConnected={connectionStatus === "connected"}
+                      inspectorVersion="0.21.2"
                     />
                   </>
                 )}
